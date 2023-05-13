@@ -7,5 +7,5 @@ To use Job Board Platform, follow these steps:
    node index.js 
 
 3. Access Job Board Platform in your web browser at http://localhost:3000. 
-   For detailed API documentation, please refer to the [https://github.com/GhenaMasri/AdvancedSoftwareProject/wiki/API-Documentation] page for detailed information about Job Board Platform's backend API, including 
+   For detailed API documentation, please refer to the [ https://github.com/GhenaMasri/AdvancedSoftwareProject/wiki/API-Documentation ] page for detailed information about Job Board Platform's backend API, including 
    available endpoints, request parameters, and responses.
