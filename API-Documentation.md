@@ -119,4 +119,49 @@ This page provides detailed information about APIs endpoints and functionalities
     "Employer id": 1
    },
    ]
-  
+
+### - Login API:
+  this API is for users to log in to the application using their name and password. here is a description of the functionality:
+
+  **Endpoint:** 
+  POST /login
+  This endpoint allows users to log in by verifying their username and password.
+
+  **Request:**
+
+  The request body should contain the following parameters:
+
+  name: The username of the user.
+  password: The password of the user.
+
+  **Response:**
+
+  If the login is successful, the response will contain a JSON object with a JWT token.
+  Example response in json:
+
+  {
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiJ9.T5W1YVv41U3MmyrAT9rnpFCxZ59Rl1D0i1PY1tOkobM"
+  }
+
+  **Implementation:**
+  The endpoint implementation involves retrieving the username and password from the request body and comparing them with the data stored in the 
+  database.
+
+  First, a query is executed to find the user in the database based on the provided username. If there is an error during the query execution, an error 
+  response is sent.
+  If no user is found with the provided username, an error response is sent indicating an invalid username.
+  If a user is found, their password is compared with the provided password. If they do not match, an error response is sent indicating an invalid 
+  password.
+  If the username and password are valid, a JWT token is created using the jsonwebtoken library. The token contains the user's ID and username.
+  Finally, the token is sent back to the client in the response.
+
+  This API verifies the provided username and password, generates a JSON Web Token (JWT) if the credentials are valid, and sends the token back to the 
+  client.
+
+
+
+
+
+
+
+
