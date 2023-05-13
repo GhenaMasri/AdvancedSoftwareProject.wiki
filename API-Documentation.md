@@ -14,7 +14,7 @@ This page provides detailed information about APIs endpoints and functionalities
 
    id: The ID of the application.
 
-  ****Request Files:****
+ **Request Files:**
 
   The request should include the following files:
 
