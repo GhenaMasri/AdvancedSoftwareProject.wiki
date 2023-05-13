@@ -5,8 +5,8 @@ This page provides detailed information about APIs endpoints and functionalities
 
   **Parameters:**
 
- 1. userId : The ID of the user submitting the application.
- 2. jobID : The ID of the job to which the application is being submitted.
+1. userId : The ID of the user submitting the application.
+2. jobID : The ID of the job to which the application is being submitted.
 
   **Request Body:**
 
