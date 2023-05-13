@@ -14,21 +14,21 @@ This page provides detailed information about APIs endpoints and functionalities
 
    id: The ID of the application.
 
-  **Request Files:**
+  ****Request Files:****
 
   The request should include the following files:
 
   resume: The resume file in PDF format.
   coverletter: The cover letter file in PDF format.
 
-  ** Response:**
+  **** Response:****
 
   If the operation is successful, the response will be:
 
   Status: 200 OK
   Body: "row inserted into database applications table"
 
-  ** Implementation:**
+  **** Implementation:****
 
   The endpoint implementation involves processing the request parameters, extracting the necessary data, and inserting it into the database.
   The userId and jobID are extracted from the path parameters, while the id is obtained from the request body. The resume and coverletter files are 
