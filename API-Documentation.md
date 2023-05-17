@@ -34,6 +34,300 @@ This page provides detailed information about APIs endpoints and functionalities
   The userId and jobID are extracted from the path parameters, while the id is obtained from the request body. The resume and coverletter files are 
   accessed from the request files.
   The extracted data is then inserted into the applications table in the database using an SQL query.
+### - Get Applications API:
+  this API is for retrieving jobs applications according to the job id and the employer id.
+
+  **Endpoint:**
+  GET /getApplications/:employeerID/:jobID
+
+  **Description:** 
+  Retrieves applications and related data for a specific employer and job.
+
+  **Parameters:**
+
+  employeerID (string): The ID of the employer.
+  jobID (string): The ID of the job.
+
+  **Response:**
+  The API returns a JSON object with the following structure:
+
+  {
+  "resumes": ["resumePath1", "resumePath2", ...],
+  "coverletters": ["coverletterPath1", "coverletterPath2", ...],
+  "otherData": [
+    {
+      "title": "jobTitle1",
+      "employee_id": "employeeID1",
+      "employee_name": "employeeName1",
+      "employee_email": "employeeEmail1",
+      "employee_phone": "employeePhone1",
+      "description": "jobDescription1",
+      "requirements": "jobRequirements1",
+      "salary": "jobSalary1",
+      "location": "jobLocation1",
+      "rate": "jobRate1"
+    },
+    {
+      "title": "jobTitle2",
+      "employee_id": "employeeID2",
+      "employee_name": "employeeName2",
+      "employee_email": "employeeEmail2",
+      "employee_phone": "employeePhone2",
+      "description": "jobDescription2",
+      "requirements": "jobRequirements2",
+      "salary": "jobSalary2",
+      "location": "jobLocation2",
+      "rate": "jobRate2"
+    },
+    ...
+  ]
+  }
+  - resumes (array of strings): An array of paths to the resume files related to the applications.
+  - coverletters (array of strings): An array of paths to the cover letter files related to the applications.
+  - otherData (array of objects): An array of objects containing other data related to the applications. Each object represents an application and 
+    includes the following properties:
+    - title: The title of the job.
+    - employee_id : The ID of the employee.
+    - employee_name : The name of the employee.
+    - employee_email : The email address of the employee.
+    - employee_phone : The phone number of the employee.
+    - description: The description of the job.
+    - requirements: The requirements of the job.
+    - salary: The salary of the job.
+    - location: The location of the job.
+    - rate: The rate of the application (employee).
+
+### - Manage Applications By Giving Rate API:
+  
+  **Endpoint:**
+  PUT /setRate/:ApplicationID
+
+  **Description:**
+  Updates the rating for a specific job application.
+
+  **Parameters:**
+  ApplicationID: The ID of the job application.
+
+  **Request Body:**
+  The API expects a JSON object in the request body with the following structure:
+  {
+  "rate": 3
+  }
+
+   - rate: The rating to be set for the job application. It should be a number between 0 and 5 (inclusive).
+  
+  **Response:**
+
+  If the rating is successfully updated, the API will respond with a string message: "Rate added successfully".
+  If the rating value is not within the range of 0 to 5, the API will respond with the string message: "Please Enter A Rate Between 0 and 5".
+  If an error occurs during the database update operation, an error message will be logged to the console.
+
+### - Get Employee With Maximum Rate API:
+
+  **Endpoint:** 
+  GET /FilterEmployeeWithMaxRate/:jobID
+
+  **Description:** 
+  Retrieves the employee(s) with the maximum rate for a specific job.
+
+  **Parameters:**
+
+  jobID: The ID of the job.
+
+  **Response:**
+  The API returns an array of objects representing the employee(s) with the maximum rate. Each object has the following structure:
+  
+  [
+  {
+    "id": "employeeID1",
+    "name": "employeeName1",
+    "email": "employeeEmail1",
+    "phone_number": "employeePhoneNumber1",
+    ...
+  },
+  {
+    "id": "employeeID2",
+    "name": "employeeName2",
+    "email": "employeeEmail2",
+    "phone_number": "employeePhoneNumber2",
+    ...
+  },
+  ...
+  ]
+  - id: The ID of the employee.
+  - name: The name of the employee.
+  - email: The email address of the employee.
+  - phone_number: The phone number of the employee.
+
+### - Sending Emails API:
+  **Endpoint:** 
+  POST /SendEmails
+
+  **Description:**
+  Sends emails to employees with the maximum rate to start the interviewing process.
+
+  **Request Body:**
+  The API does not expect any data in the request body.
+
+  **Response:**
+  - If the emails list is not empty and the emails are successfully sent, the API will respond with a JSON object and a status code of 200:
+    {
+      "message": "Emails sent successfully."
+    }
+  - If the emails list is empty, the API will respond with a string message: "emails list is empty".
+  - If an error occurs during the email sending process, the API will respond with a JSON object and a status code of 500:
+    {
+      "error": "An error occurred while sending emails."
+    }
+
+### - Employer manages the platform API:
+  # 1- Employer adds information to the job table:
+     **Endpoint:** 
+     POST /post/:employeerID
+
+     **Description:** 
+     Creates a new job posting for a specific employer.
+
+     **Parameters:**
+     - employeerID (string): The ID of the employer.
+
+     **Request Body:**
+     The API expects a JSON object in the request body with the following structure:
+     {
+       "id": "jobID",
+       "title": "jobTitle",
+       "description": "jobDescription",
+       "requirements": "jobRequirements",
+       "salary": "jobSalary",
+       "location": "jobLocation"
+     }
+
+     - id: The ID of the job.
+     - title: The title of the job.
+     - description: The description of the job.
+     - requirements: The requirements of the job.
+     - salary: The salary of the job.
+     - location: The location of the job.
+   
+     **Response:**
+
+     - If the job posting is successfully created, the API will respond with the string message: "POSTED".
+     - If an error occurs during the database insertion operation, an error message will be logged to the console.
+
+  # 2- Update salary API:
+     **Endpoint:** 
+     PUT /updateSalary/:employerID/:id
+
+     **Description:** 
+     Updates the salary of a specific job for a specific employer.
+
+     **Parameters:**
+     - employerID (string): The ID of the employer.
+     - id (string): The ID of the job.
+
+     **Request Body:**
+     The API expects a JSON object in the request body with the following structure:
+     {
+       "salary": "newSalary"
+     }
+      - salary: The new salary value to be updated for the job.
+
+     **Response:**
+
+     - If the job's salary is successfully updated, the API will respond with the string message: "Job updated salary successfully".
+     - If an error occurs during the database update operation, an error message will be logged to the console and the API will respond with the string 
+     message: "Error updating job".
+
+  # 3- Update description API:
+     **Endpoint:** 
+     PUT /updateDescription/:employerID/:id
+
+     **Description:**  
+     Updates the description of a specific job for a specific employer.
+
+     **Parameters:**
+
+     - employerID (string): The ID of the employer.
+     - id (string): The ID of the job.
+
+     Request Body:
+     The API expects a JSON object in the request body with the following structure:
+     {
+       "description": "newDescription"
+     }
+     - description: The new description value to be updated for the job.
+
+     **Response:**
+
+     - If the job's description is successfully updated, the API will respond with the string message: "Job updated description successfully".
+     - If an error occurs during the database update operation, an error message will be logged to the console and the API will respond with the string 
+       message: "Error updating job".
+
+  # 4- Update requirements API:
+
+     **Endpoint:** 
+     PUT /updateRequirements/:employerID/:id
+
+     **Description:** 
+     Updates the requirements of a specific job for a specific employer.
+
+     **Parameters:**
+     - employerID (string): The ID of the employer.
+     - id (string): The ID of the job.
+
+     **Request Body:**
+     The API expects a JSON object in the request body with the following structure:
+     {
+       "requirements": "newRequirements"
+     }
+     - requirements: The new requirements value to be updated for the job.
+
+     **Response:**
+     - If the job's requirements are successfully updated, the API will respond with the string message: "Job updated requirements successfully".
+     - If an error occurs during the database update operation, an error message will be logged to the console and the API will respond with the string 
+       message: "Error updating job".
+
+  # 5- Update location API:
+     **Endpoint:** 
+     PUT /updateLocation/:employerID/:id
+
+     **Description:** 
+     Updates the location of a specific job for a specific employer.
+
+     **Parameters:**
+
+     - employerID: The ID of the employer.
+     - id: The ID of the job.
+
+     **Request Body:**
+     The API expects a JSON object in the request body with the following structure:
+     {
+       "location": "newLocation"
+     }
+     - location: The new location value to be updated for the job.
+
+     **Response:**
+     - If the job's location is successfully updated, the API will respond with the string message: "Job updated location successfully".
+     - If an error occurs during the database update operation, an error message will be logged to the console and the API will respond with the string 
+       message: "Error updating job".
+
+  # 6- Delete job API:
+
+     **Endpoint:** 
+     DELETE /delete/:employerID/:id
+
+     **Description:** 
+     Deletes a specific job and its associated applications from the database. This operation can only be performed by an employer.
+
+     **Parameters:**
+     - employerID: The ID of the employer.
+     - id: The ID of the job to be deleted.
+
+     **Response:**
+     - If the job and its associated applications are successfully deleted, the API will respond with the string message: "Table Job deleted from 
+       applications&jobs successfully".
+     - If an error occurs during the deletion operation, an error message will be logged to the console.
+ 
 
 ### - Job Search API:
 
