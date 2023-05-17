@@ -1,32 +1,28 @@
 This page provides detailed information about APIs endpoints and functionalities.
 ### - Application Submission API:
-  Endpoint: POST/ApplicationSubmission/:userId/:jobID
+  **Endpoint:** 
+  POST/ApplicationSubmission/:userId/:jobID
   This endpoint allows users to submit job applications along with their resume and cover letter.
 
   **Parameters:**
-
 1. userId : The ID of the user submitting the application.
 2. jobID : The ID of the job to which the application is being submitted.
 
   **Request Body:**
-
    The request body should contain the following parameters:
-
    id: The ID of the application.
 
  **Request Files:**
-
   The request should include the following files:
-
-  resume: The resume file in PDF format.
-  coverletter: The cover letter file in PDF format.
+  - resume: The resume file in PDF format.
+  - coverletter: The cover letter file in PDF format.
 
   **Response:**
+  -  If the operation is successful, the response will be:
+     Status: 200 OK
 
-  If the operation is successful, the response will be:
-
-  Status: 200 OK
-  Body: "row inserted into database applications table"
+  **Body:** 
+  "row inserted into database applications table"
 
   **Implementation:**
 
@@ -34,6 +30,7 @@ This page provides detailed information about APIs endpoints and functionalities
   The userId and jobID are extracted from the path parameters, while the id is obtained from the request body. The resume and coverletter files are 
   accessed from the request files.
   The extracted data is then inserted into the applications table in the database using an SQL query.
+
 ### - Get Applications API:
   this API is for retrieving jobs applications according to the job id and the employer id.
 
@@ -45,8 +42,8 @@ This page provides detailed information about APIs endpoints and functionalities
 
   **Parameters:**
 
-  employeerID (string): The ID of the employer.
-  jobID (string): The ID of the job.
+  - employeerID: The ID of the employer.
+  - jobID: The ID of the job.
 
   **Response:**
   The API returns a JSON object with the following structure:
@@ -117,10 +114,9 @@ This page provides detailed information about APIs endpoints and functionalities
    - rate: The rating to be set for the job application. It should be a number between 0 and 5 (inclusive).
   
   **Response:**
-
-  If the rating is successfully updated, the API will respond with a string message: "Rate added successfully".
-  If the rating value is not within the range of 0 to 5, the API will respond with the string message: "Please Enter A Rate Between 0 and 5".
-  If an error occurs during the database update operation, an error message will be logged to the console.
+  - If the rating is successfully updated, the API will respond with a string message: "Rate added successfully".
+  - If the rating value is not within the range of 0 to 5, the API will respond with the string message: "Please Enter A Rate Between 0 and 5".
+  - If an error occurs during the database update operation, an error message will be logged to the console.
 
 ### - Get Employee With Maximum Rate API:
 
@@ -131,8 +127,7 @@ This page provides detailed information about APIs endpoints and functionalities
   Retrieves the employee(s) with the maximum rate for a specific job.
 
   **Parameters:**
-
-  jobID: The ID of the job.
+  - jobID: The ID of the job.
 
   **Response:**
   The API returns an array of objects representing the employee(s) with the maximum rate. Each object has the following structure:
@@ -336,18 +331,17 @@ This page provides detailed information about APIs endpoints and functionalities
 
   **1. location filter:**
 
- **Endpoint:**
+  **Endpoint:**
   GET /JobSearch/loc/:location
   This endpoint retrieves job listings based on the specified location.
 
   **Parameters:**
-
-  location: The location to search for job listings.
+  - location: The location to search for job listings.
 
   **Response:**
 
-  If the operation is successful, the response will contain an array of job listings matching the specified location.
-  example response in json:
+  - If the operation is successful, the response will contain an array of job listings matching the specified location.
+    example response in json:
   [
   {
     "id": 23,
@@ -367,12 +361,10 @@ This page provides detailed information about APIs endpoints and functionalities
   This endpoint retrieves job listings based on the specified job title.
 
   **Parameters:**
-
-  title (path parameter): The job title to search for.
+  - title (path parameter): The job title to search for.
 
   **Response:**
-
-  If the operation is successful, the response will contain an array of job listings matching the specified job title.
+  - If the operation is successful, the response will contain an array of job listings matching the specified job title.
 
   Example response:
   [
@@ -394,12 +386,11 @@ This page provides detailed information about APIs endpoints and functionalities
   This endpoint retrieves job listings based on the specified salary.
 
   **Parameters:**
+  - salary (path parameter): The salary to search for.
 
-  salary (path parameter): The salary to search for.
+  **Response:**
 
-  Response:
-
-  If the operation is successful, the response will contain an array of job listings matching the specified salary.
+  - If the operation is successful, the response will contain an array of job listings matching the specified salary.
 
   Example response:
    [
@@ -422,15 +413,12 @@ This page provides detailed information about APIs endpoints and functionalities
   This endpoint allows users to log in by verifying their username and password.
 
   **Request:**
-
   The request body should contain the following parameters:
-
-  name: The username of the user.
-  password: The password of the user.
+  - name: The username of the user.
+  - password: The password of the user.
 
   **Response:**
-
-  If the login is successful, the response will contain a JSON object with a JWT token.
+  - If the login is successful, the response will contain a JSON object with a JWT token.
   Example response in json:
 
   {
