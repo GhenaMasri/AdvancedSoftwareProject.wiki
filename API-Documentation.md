@@ -179,6 +179,7 @@ This page provides detailed information about APIs endpoints and functionalities
 ### - Employer manages the platform API:
 
    1- Employer adds information to the job table:
+
      **Endpoint:** 
      POST /post/:employeerID
 
@@ -190,6 +191,7 @@ This page provides detailed information about APIs endpoints and functionalities
 
      **Request Body:**
      The API expects a JSON object in the request body with the following structure:
+
      {
        "id": "jobID",
        "title": "jobTitle",
@@ -211,18 +213,22 @@ This page provides detailed information about APIs endpoints and functionalities
      - If the job posting is successfully created, the API will respond with the string message: "POSTED".
      - If an error occurs during the database insertion operation, an error message will be logged to the console.
 
-   **2- Update salary API:**
-     **Endpoint:** 
+   2- Update salary API:
+
+     **Endpoint:**
      PUT /updateSalary/:employerID/:id
 
-     **Description:** 
+     **Description:**
+
      Updates the salary of a specific job for a specific employer.
 
      **Parameters:**
+
      - employerID (string): The ID of the employer.
      - id (string): The ID of the job.
 
      **Request Body:**
+
      The API expects a JSON object in the request body with the following structure:
      {
        "salary": "newSalary"
@@ -235,11 +241,14 @@ This page provides detailed information about APIs endpoints and functionalities
      - If an error occurs during the database update operation, an error message will be logged to the console and the API will respond with the string 
      message: "Error updating job".
 
-   **3- Update description API:**
-     **Endpoint:** 
+   3- Update description API:
+
+     **Endpoint:**
+
      PUT /updateDescription/:employerID/:id
 
-     **Description:**  
+     **Description:** 
+
      Updates the description of a specific job for a specific employer.
 
      **Parameters:**
@@ -247,7 +256,8 @@ This page provides detailed information about APIs endpoints and functionalities
      - employerID (string): The ID of the employer.
      - id (string): The ID of the job.
 
-     Request Body:
+     **Request Body:**
+
      The API expects a JSON object in the request body with the following structure:
      {
        "description": "newDescription"
@@ -260,19 +270,23 @@ This page provides detailed information about APIs endpoints and functionalities
      - If an error occurs during the database update operation, an error message will be logged to the console and the API will respond with the string 
        message: "Error updating job".
 
-   **4- Update requirements API:**
+   4- Update requirements API:
 
-     **Endpoint:** 
+     **Endpoint:**
+
      PUT /updateRequirements/:employerID/:id
 
-     **Description:** 
+     **Description:**
+
      Updates the requirements of a specific job for a specific employer.
 
      **Parameters:**
+
      - employerID (string): The ID of the employer.
      - id (string): The ID of the job.
 
      **Request Body:**
+
      The API expects a JSON object in the request body with the following structure:
      {
        "requirements": "newRequirements"
@@ -280,15 +294,19 @@ This page provides detailed information about APIs endpoints and functionalities
      - requirements: The new requirements value to be updated for the job.
 
      **Response:**
+
      - If the job's requirements are successfully updated, the API will respond with the string message: "Job updated requirements successfully".
      - If an error occurs during the database update operation, an error message will be logged to the console and the API will respond with the string 
        message: "Error updating job".
 
-   **5- Update location API:**
+   5- Update location API:
+
      **Endpoint:** 
+
      PUT /updateLocation/:employerID/:id
 
-     **Description:** 
+     **Description:**
+
      Updates the location of a specific job for a specific employer.
 
      **Parameters:**
@@ -297,6 +315,7 @@ This page provides detailed information about APIs endpoints and functionalities
      - id: The ID of the job.
 
      **Request Body:**
+
      The API expects a JSON object in the request body with the following structure:
      {
        "location": "newLocation"
@@ -304,23 +323,28 @@ This page provides detailed information about APIs endpoints and functionalities
      - location: The new location value to be updated for the job.
 
      **Response:**
+
      - If the job's location is successfully updated, the API will respond with the string message: "Job updated location successfully".
      - If an error occurs during the database update operation, an error message will be logged to the console and the API will respond with the string 
        message: "Error updating job".
 
-   **6- Delete job API:**
+   6- Delete job API:
 
      **Endpoint:** 
+
      DELETE /delete/:employerID/:id
 
      **Description:** 
+
      Deletes a specific job and its associated applications from the database. This operation can only be performed by an employer.
 
      **Parameters:**
+
      - employerID: The ID of the employer.
      - id: The ID of the job to be deleted.
 
      **Response:**
+
      - If the job and its associated applications are successfully deleted, the API will respond with the string message: "Table Job deleted from 
        applications&jobs successfully".
      - If an error occurs during the deletion operation, an error message will be logged to the console.
