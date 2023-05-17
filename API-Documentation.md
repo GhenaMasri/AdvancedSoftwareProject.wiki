@@ -177,7 +177,8 @@ This page provides detailed information about APIs endpoints and functionalities
     }
 
 ### - Employer manages the platform API:
-   **1- Employer adds information to the job table:**
+
+   1- Employer adds information to the job table:
      **Endpoint:** 
      POST /post/:employeerID
 
