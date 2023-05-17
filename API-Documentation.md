@@ -181,7 +181,7 @@ This page provides detailed information about APIs endpoints and functionalities
     }
 
 ### - Employer manages the platform API:
-  # 1- Employer adds information to the job table:
+   **1- Employer adds information to the job table:**
      **Endpoint:** 
      POST /post/:employeerID
 
@@ -214,7 +214,7 @@ This page provides detailed information about APIs endpoints and functionalities
      - If the job posting is successfully created, the API will respond with the string message: "POSTED".
      - If an error occurs during the database insertion operation, an error message will be logged to the console.
 
-  # 2- Update salary API:
+   **2- Update salary API:**
      **Endpoint:** 
      PUT /updateSalary/:employerID/:id
 
@@ -238,7 +238,7 @@ This page provides detailed information about APIs endpoints and functionalities
      - If an error occurs during the database update operation, an error message will be logged to the console and the API will respond with the string 
      message: "Error updating job".
 
-  # 3- Update description API:
+   **3- Update description API:**
      **Endpoint:** 
      PUT /updateDescription/:employerID/:id
 
@@ -263,7 +263,7 @@ This page provides detailed information about APIs endpoints and functionalities
      - If an error occurs during the database update operation, an error message will be logged to the console and the API will respond with the string 
        message: "Error updating job".
 
-  # 4- Update requirements API:
+   **4- Update requirements API:**
 
      **Endpoint:** 
      PUT /updateRequirements/:employerID/:id
@@ -287,7 +287,7 @@ This page provides detailed information about APIs endpoints and functionalities
      - If an error occurs during the database update operation, an error message will be logged to the console and the API will respond with the string 
        message: "Error updating job".
 
-  # 5- Update location API:
+   **5- Update location API:**
      **Endpoint:** 
      PUT /updateLocation/:employerID/:id
 
@@ -311,7 +311,7 @@ This page provides detailed information about APIs endpoints and functionalities
      - If an error occurs during the database update operation, an error message will be logged to the console and the API will respond with the string 
        message: "Error updating job".
 
-  # 6- Delete job API:
+   **6- Delete job API:**
 
      **Endpoint:** 
      DELETE /delete/:employerID/:id
