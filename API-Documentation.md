@@ -2,6 +2,7 @@ This page provides detailed information about APIs endpoints and functionalities
 ### - Application Submission API:
   **Endpoint:** 
   POST/ApplicationSubmission/:userId/:jobID
+
   This endpoint allows users to submit job applications along with their resume and cover letter.
 
   **Parameters:**
