@@ -430,6 +430,46 @@ This page provides detailed information about APIs endpoints and functionalities
     "Employer id": 1
    },
    ]
+### - Save search results API:
+  Endpoint:
+  /saved/:id
+
+  Method: POST
+
+  Parameters:
+  - id (path parameter): The ID associated with the file to be saved.
+
+  Response:
+  - Status 200: If the file is not empty, it will be inserted into the database using the insertFileIntoDatabase function. The response will be "inserted 
+  successfully".
+  - Status 200: If the file is empty, the response will be "file is empty".
+  
+  **insertFileIntoDatabase function:**
+
+  Function: insertFileIntoDatabase(idd, filename)
+
+  Description:
+  This function is responsible for inserting file content into a database table called "save".
+
+  Parameters:
+  - idd: The ID associated with the file to be saved.
+  - filename: The file content to be inserted into the database.
+
+  Database Table Structure:
+  - Table Name: save
+  Columns:
+  - row_id: The row ID in the table.
+  - title: The title associated with the file content.
+  - id: The ID associated with the file.
+
+  results: The file content to be stored in the database.
+  
+  Behavior:
+  The function prepares an SQL statement using the INSERT INTO syntax to insert the file content into the save table.
+  It converts the filename into JSON format using JSON.stringify() to store it as a JSON string in the results column.
+  The function executes the SQL query using the con.query() function provided by the database connection object.
+  If an error occurs during the database insertion, it will be logged to the console.
+  If the insertion is successful, a success message will be logged to the console, and the counter variable will be incremented.
 
 ### - Login API:
   this API is for users to log in to the application using their name and password. here is a description of the functionality:
